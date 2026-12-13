@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gnuvil · 그누빌 검색</title>
+    <link rel="icon" href="/static/globe.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15" />
+      </symbol>
+      <symbol id="bookmark" viewBox="0 0 24 24">
+        <path d="M6 3h12v18l-6-4-6 4z" />
+      </symbol>
+      <symbol id="help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M9.4 9a2.7 2.7 0 1 1 4.4 2.1Q12 12 12 13.5M12 17h.01" />
+      </symbol>
+      <symbol id="lens" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.5" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-7-7 7 7-7 7" />
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href="/"
+        ><svg><use href="#book" /></svg>Gnuvil</a
+      >
+      <nav>
+        <a href="/?saved=1"
+          ><svg><use href="#bookmark" /></svg>저장한 문서</a
+        >
+        <button id="guide">
+          <svg><use href="#help" /></svg>검색 도움말
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section id="intro">
+        <img src="/static/globe.svg" width="252" height="142" alt="" />
+        <h1>Gnuvil</h1>
+      </section>
+      <form role="search">
+        <div class="field">
+          <svg><use href="#lens" /></svg>
+          <input
+            type="search"
+            id="q"
+            placeholder="궁금한 내용을 검색해 보세요"
+            aria-label="검색어"
+            maxlength="256"
+            autocomplete="off"
+            required
+          />
+          <button class="submit" aria-label="검색">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <div id="suggestions" hidden></div>
+      </form>
+      <div id="topics" hidden></div>
+      <section id="filters" hidden>
+        <select id="mode" aria-label="검색 조건">
+          <option value="AND">모든 단어 포함</option>
+          <option value="OR">하나 이상 포함</option>
+        </select>
+        <select id="rank" aria-label="순위 알고리즘">
+          <option value="bm25">BM25 순</option>
+          <option value="tfidf">TF-IDF 순</option>
+        </select>
+      </section>
+      <div id="notice" role="status"></div>
+      <section id="results" aria-label="문서 목록"></section>
+      <nav id="pages" aria-label="페이지 선택"></nav>
+    </main>
+    <footer>
+      <span>© Gnuvil <i></i> CS Study</span><span id="count"></span>
+    </footer>
+    <dialog>
+      <form method="dialog"><button aria-label="닫기">×</button></form>
+      <h2>검색 도움말</h2>
+      <p>
+        그누빌에 수집한 문서의 제목과 본문에서 한글, 영문, 숫자를 검색합니다.
+        예시 문서는 학습용으로 작성했으며 제목을 누르면 관련 참고 자료가
+        열립니다.
+      </p>
+      <h3>여러 단어 검색</h3>
+      <p>
+        띄어쓰기로 단어를 구분하세요. 결과 화면에서 모든 단어가 들어간 문서와
+        하나 이상 들어간 문서 중 선택할 수 있습니다.
+      </p>
+      <h3>관련도 비교</h3>
+      <p>
+        BM25는 단어 반복에 따른 점수 증가를 제한합니다. TF-IDF는 문서 안의 단어
+        비율과 전체 문서에서의 희소성을 반영합니다.
+      </p>
+      <p>북마크를 누르면 현재 브라우저에 문서 링크가 저장됩니다.</p>
+    </dialog>
+  </body>
+</html>

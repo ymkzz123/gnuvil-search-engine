@@ -1,0 +1,12 @@
+*
+!web.py
+!main.py
+!api.py
+!requirements.txt
+!static/
+!crawler/
+!indexer/
+!search/
+!examples/
+**/__pycache__/
+**/*.pyc

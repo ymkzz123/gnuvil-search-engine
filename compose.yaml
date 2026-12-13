@@ -1,0 +1,18 @@
+services:
+  search:
+    build: .
+    restart: unless-stopped
+    environment:
+      GNUVIL_DEMO: "${GNUVIL_DEMO:-1}"
+    ports:
+      - "127.0.0.1:${GNUVIL_PORT:-18001}:8000"
+    volumes:
+      - index-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+volumes:
+  index-data:
