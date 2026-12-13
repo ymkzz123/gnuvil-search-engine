@@ -4,15 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Gnuvil · 그누빌 검색</title>
-    <link rel="icon" href="/static/globe.svg" />
+    <link rel="icon" href="/static/owl.svg" />
     <link rel="stylesheet" href="/static/style.css" />
     <script defer src="/static/app.js"></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
-      <symbol id="book" viewBox="0 0 24 24">
-        <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15" />
-      </symbol>
       <symbol id="bookmark" viewBox="0 0 24 24">
         <path d="M6 3h12v18l-6-4-6 4z" />
       </symbol>
@@ -29,22 +26,27 @@
       </symbol>
     </svg>
     <header>
-      <a class="brand" href="/"
-        ><svg><use href="#book" /></svg>Gnuvil</a
-      >
+      <a class="brand" href="/" aria-label="그누빌 홈">
+        <img
+          src="/static/hufs.png"
+          width="227"
+          height="46"
+          alt="한국외국어대학교"
+        />
+      </a>
       <nav>
         <a href="/?saved=1"
           ><svg><use href="#bookmark" /></svg>저장한 문서</a
         >
-        <button id="guide">
-          <svg><use href="#help" /></svg>검색 도움말
+        <button id="guide" aria-label="검색 도움말">
+          <svg><use href="#help" /></svg><span>검색 도움말</span>
         </button>
       </nav>
     </header>
     <main>
       <section id="intro">
-        <img src="/static/globe.svg" width="252" height="142" alt="" />
-        <h1>Gnuvil</h1>
+        <img src="/static/owl.svg" width="264" height="112" alt="" />
+        <h1><img src="/static/gnuvil.svg" alt="Gnuvil" /></h1>
       </section>
       <form role="search">
         <div class="field">
@@ -52,7 +54,7 @@
           <input
             type="search"
             id="q"
-            placeholder="궁금한 내용을 검색해 보세요"
+            placeholder="검색어를 입력하세요"
             aria-label="검색어"
             maxlength="256"
             autocomplete="off"
@@ -80,11 +82,12 @@
       <nav id="pages" aria-label="페이지 선택"></nav>
     </main>
     <footer>
-      <span>© Gnuvil <i></i> CS Study</span><span id="count"></span>
+      <span class="motto">외대를 만나면 세계가 보인다</span>
     </footer>
     <dialog>
       <form method="dialog"><button aria-label="닫기">×</button></form>
       <h2>검색 도움말</h2>
+      <small id="count"></small>
       <p>
         그누빌에 수집한 문서의 제목과 본문에서 한글, 영문, 숫자를 검색합니다.
         예시 문서는 학습용으로 작성했으며 제목을 누르면 관련 참고 자료가

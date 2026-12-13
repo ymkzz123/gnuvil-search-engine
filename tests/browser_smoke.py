@@ -5,6 +5,16 @@ from playwright.sync_api import sync_playwright, expect
 
 def check(page):
     page.goto("http://127.0.0.1:18001/")
+    expect(page.locator(".motto")).to_have_text("외대를 만나면 세계가 보인다")
+    expect(page.locator("#topics")).to_be_visible()
+    box = page.locator(".field").bounding_box()
+    for axis, dimension in (("x", "width"), ("y", "height")):
+        center = box[axis] + box[dimension] / 2
+        assert abs(center - page.viewport_size[dimension] / 2) <= 1
+    assert page.locator(".brand img").evaluate("img => img.naturalWidth > 0")
+    page.locator("#guide").click()
+    expect(page.locator("dialog")).to_be_visible()
+    page.keyboard.press("Escape")
     page.locator("#q").fill("메모")
     page.locator("#suggestions a").first.click()
     expect(page.locator("article").first).to_contain_text("가상 메모리")
