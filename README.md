@@ -2,6 +2,12 @@
 
 그누빌은 미리 수집한 문서를 SQLite 역색인에서 찾는 소규모 검색엔진입니다. 웹 화면에서 AND/OR 검색, BM25와 TF-IDF 비교, 자동완성, 검색어 강조, 페이지 이동과 북마크를 사용할 수 있습니다. 북마크는 현재 브라우저에만 저장됩니다.
 
+![그누빌 검색 홈](docs/home.png)
+
+[모바일 홈](docs/mobile.png) · [검색 결과](docs/results.png)
+
+상단에는 [한국외국어대학교 홈페이지 로고](https://www.hufs.ac.kr/sites/hufs/images/common/logo-top-color.png)를 사용했습니다. Gnuvil 글자는 [Nunito](static/Nunito-OFL.txt)로 제작했습니다.
+
 ## 웹 검색 시작하기
 
 ```sh
