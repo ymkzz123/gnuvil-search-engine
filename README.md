@@ -8,7 +8,57 @@
 
 상단에는 [한국외국어대학교 홈페이지 로고](https://www.hufs.ac.kr/sites/hufs/images/common/logo-top-color.png)를 사용했습니다. Gnuvil 글자는 [Nunito](static/Nunito-OFL.txt)로 제작했습니다.
 
-## 웹 검색 시작하기
+## GitHub Codespaces에서 실행하고 접속하기
+
+Codespaces에서 그누빌을 실행하면 브라우저에서 검색을 테스트하고, 필요할 때 팀원에게 시연 링크를 공유할 수 있습니다.
+
+### 1. Codespace 열기
+
+저장소의 `main` 브랜치에서 **Code → Codespaces → Create codespace on main**을 선택합니다. 이미 만든 Codespace가 있다면 [내 Codespaces](https://github.com/codespaces)에서 다시 열 수 있습니다.
+
+### 2. 검색 서버 실행하기
+
+웹 VS Code에서 **Terminal → New Terminal**을 열고, `compose.yaml`이 있는 저장소 루트에서 실행합니다.
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+`search`가 `healthy`로 표시되면 서버가 준비된 상태입니다. 기본 설정에서는 빈 DB에 예시 문서 20건이 자동으로 들어갑니다.
+
+<details>
+<summary>Docker를 사용할 수 없을 때</summary>
+
+Python 3.12 환경에서 다음 명령으로 실행합니다.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+GNUVIL_DEMO=1 python -m uvicorn web:app --host 0.0.0.0 --port 18001
+```
+
+서버가 켜져 있는 동안 이 터미널을 유지하세요. `Ctrl+C`로 종료할 수 있습니다.
+
+</details>
+
+### 3. 브라우저에서 접속하기
+
+1. VS Code 하단의 **Ports** 탭을 엽니다.
+2. `18001`이 목록에 없으면 **Add Port**를 눌러 `18001`을 입력합니다. `.env`에서 `GNUVIL_PORT`를 바꿨다면 그 값을 입력합니다.
+3. 해당 포트의 **Open in Browser**(지구본 아이콘)를 누르거나 전달된 주소를 복사해 엽니다. 주소는 `https://<codespace-이름>-18001.app.github.dev/` 형태입니다.
+4. 검색창에 `메모리`를 입력해 결과를 확인합니다. 같은 주소 뒤에 `/docs`를 붙이면 API 문서, `/health`를 붙이면 상태와 문서 수를 볼 수 있습니다.
+
+Codespace **내부 터미널**에서는 `curl -fsS http://127.0.0.1:18001/health`로 서버를 확인할 수 있습니다. 개인 PC의 브라우저에서는 **Ports** 탭의 전달 주소를 사용하세요.
+
+### 4. 시연 링크 공유하기
+
+본인만 접속할 때는 **Private**을 유지합니다. 팀원에게 시연할 때는 **Ports → 18001 우클릭 → Port Visibility → Public**을 선택한 뒤 전달 주소를 공유합니다. Public 링크는 주소를 아는 누구나 접속할 수 있습니다. 시연이 끝나면 다시 **Private**으로 바꿉니다. [GitHub 포트 전달 안내](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace)
+
+Codespace가 중지되면 전달 주소도 접속할 수 없게 됩니다. 다시 연 뒤 `docker compose ps`로 서버 상태를 확인하고 필요하면 `docker compose up -d`를 실행하세요. 상시 운영은 [Debian 13 호스팅 안내](docs/hosting.md)를 참고하세요.
+
+## 내 컴퓨터나 서버에서 실행하기
 
 ```sh
 docker compose up -d --build
