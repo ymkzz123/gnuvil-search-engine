@@ -1,0 +1,102 @@
+[
+  {
+    "title": "검색엔진의 원리와 역색인",
+    "body": "검색엔진은 문서를 수집하고 검색어에 대응하는 문서 ID 목록을 만든다. 이 역색인 구조를 사용하면 검색할 때 전체 본문을 읽지 않아도 된다.",
+    "url": "https://en.wikipedia.org/wiki/Search_engine_indexing"
+  },
+  {
+    "title": "검색 결과에 순위를 매기는 BM25",
+    "body": "BM25 검색 알고리즘은 문서 길이와 검색어 빈도를 반영한다. 단어가 반복될수록 추가 점수는 점차 줄어든다.",
+    "url": "https://en.wikipedia.org/wiki/Okapi_BM25"
+  },
+  {
+    "title": "TF-IDF와 문서 검색",
+    "body": "TF-IDF 검색 점수는 문서 안에 자주 나오면서 다른 문서에서는 드문 단어에 높은 가중치를 준다. 검색엔진 결과를 정렬하는 데 쓸 수 있다.",
+    "url": "https://en.wikipedia.org/wiki/Tf–idf"
+  },
+  {
+    "title": "웹 크롤러의 탐색 순서",
+    "body": "검색엔진 크롤러는 웹 페이지의 링크를 따라 새 문서를 찾는다. 방문한 주소를 기억하고 큐를 이용하면 너비 우선 탐색을 구현할 수 있다.",
+    "url": "https://en.wikipedia.org/wiki/Web_crawler"
+  },
+  {
+    "title": "그래프와 너비 우선 탐색",
+    "body": "BFS는 시작 정점과 가까운 순서로 그래프 정점을 방문한다. 모든 간선의 비용이 같을 때 최단 경로를 구할 수 있다.",
+    "url": "https://en.wikipedia.org/wiki/Breadth-first_search"
+  },
+  {
+    "title": "가상 메모리와 페이지 테이블",
+    "body": "가상 메모리는 프로세스별 주소 공간을 제공한다. 페이지 테이블은 가상 주소를 실제 메모리 주소로 변환하는 데 쓰인다.",
+    "url": "https://en.wikipedia.org/wiki/Virtual_memory"
+  },
+  {
+    "title": "CPU 캐시의 역할",
+    "body": "CPU 캐시는 최근 사용한 데이터를 가까이 보관해 메모리 접근 시간을 줄인다. 시간 지역성과 공간 지역성이 성능에 영향을 준다.",
+    "url": "https://en.wikipedia.org/wiki/CPU_cache"
+  },
+  {
+    "title": "반도체의 전기적 특성",
+    "body": "반도체는 불순물을 첨가하거나 온도를 바꾸면 전기 전도도가 달라진다. 실리콘은 대표적인 반도체 재료다.",
+    "url": "https://en.wikipedia.org/wiki/Semiconductor"
+  },
+  {
+    "title": "트랜지스터와 디지털 회로",
+    "body": "반도체 소자인 트랜지스터는 전류의 흐름을 조절한다. 이 스위칭 동작은 프로세서와 메모리 회로를 구성하는 기초다.",
+    "url": "https://en.wikipedia.org/wiki/Transistor"
+  },
+  {
+    "title": "관계형 데이터베이스와 SQL",
+    "body": "데이터베이스의 테이블은 행과 열로 구성된다. SQL로 조건에 맞는 데이터를 검색하거나 수정할 수 있다.",
+    "url": "https://en.wikipedia.org/wiki/SQL"
+  },
+  {
+    "title": "데이터베이스 인덱스",
+    "body": "데이터베이스 인덱스는 조회 속도를 높이는 자료구조다. 인덱스를 유지하려면 데이터를 변경할 때 추가 작업이 필요하다.",
+    "url": "https://en.wikipedia.org/wiki/Database_index"
+  },
+  {
+    "title": "해시 테이블로 빠르게 찾기",
+    "body": "해시 테이블은 키를 배열 위치로 변환해 값을 저장한다. 같은 위치에 여러 키가 배정되는 충돌을 처리해야 한다.",
+    "url": "https://en.wikipedia.org/wiki/Hash_table"
+  },
+  {
+    "title": "딥러닝과 인공 신경망",
+    "body": "딥러닝은 여러 층으로 이루어진 인공 신경망을 학습하는 기법이다. 인공지능 분야에서 이미지 인식과 자연어 처리 등에 쓰인다.",
+    "url": "https://en.wikipedia.org/wiki/Deep_learning"
+  },
+  {
+    "title": "자연어 처리와 정보 검색",
+    "body": "자연어 처리 기술은 문장을 분석해 의미를 파악하는 데 쓰인다. 검색 시스템에서는 형태소 분석으로 단어의 변형을 다룬다.",
+    "url": "https://en.wikipedia.org/wiki/Natural_language_processing"
+  },
+  {
+    "title": "기계 번역의 원리",
+    "body": "기계 번역은 한 언어의 문장을 다른 언어로 옮기는 자연어 처리 기술이다. 문맥에 따라 단어의 번역이 달라진다.",
+    "url": "https://en.wikipedia.org/wiki/Machine_translation"
+  },
+  {
+    "title": "언어학과 음성학",
+    "body": "언어학의 한 분야인 음성학은 사람이 언어 소리를 만들고 전달하고 지각하는 과정을 탐구한다.",
+    "url": "https://en.wikipedia.org/wiki/Phonetics"
+  },
+  {
+    "title": "재즈와 즉흥 연주",
+    "body": "재즈 음악에서 연주자는 곡의 화음과 리듬을 바탕으로 새로운 선율을 만든다. 즉흥 연주 중에는 다른 악기의 소리에 반응한다.",
+    "url": "https://en.wikipedia.org/wiki/Jazz"
+  },
+  {
+    "title": "피아노의 소리와 공명",
+    "body": "피아노 건반을 누르면 해머가 현을 때린다. 현의 진동이 울림판에 전달되어 풍부한 소리를 만든다.",
+    "url": "https://en.wikipedia.org/wiki/Piano"
+  },
+  {
+    "title": "해류와 해양 순환",
+    "body": "바람과 해수 밀도의 차이는 해류를 만드는 요인이다. 해양 순환은 열을 운반해 지구의 기후에 영향을 준다.",
+    "url": "https://en.wikipedia.org/wiki/Ocean_current"
+  },
+  {
+    "title": "기후 변화와 탄소 순환",
+    "body": "지구의 탄소 순환은 대기와 해양, 토양, 생물 사이에서 일어난다. 대기 중 이산화탄소 농도는 기후 변화와 연결된다.",
+    "url": "https://en.wikipedia.org/wiki/Carbon_cycle"
+  }
+]

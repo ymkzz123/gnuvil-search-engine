@@ -1,8 +1,37 @@
 # 그누빌 검색엔진
 
-시작 페이지에서 링크를 따라 HTML 문서를 수집하고, 제목·본문을 SQLite에 색인한 뒤 TF-IDF 관련도순으로 검색합니다. Python 3.10 이상에서 표준 라이브러리만으로 실행할 수 있습니다.
+그누빌은 미리 수집한 문서를 SQLite 역색인에서 찾는 소규모 검색엔진입니다. 웹 화면에서 AND/OR 검색, BM25와 TF-IDF 비교, 자동완성, 검색어 강조, 페이지 이동과 북마크를 사용할 수 있습니다. 북마크는 현재 브라우저에만 저장됩니다.
 
-## 샘플 페이지 6개로 실행하기
+## 웹 검색 시작하기
+
+```sh
+docker compose up -d --build
+docker compose ps
+```
+
+실행한 컴퓨터에서 [검색 화면](http://127.0.0.1:18001/) 또는 [API 문서](http://127.0.0.1:18001/docs)를 엽니다. 첫 실행에는 비어 있는 DB에 직접 작성한 학습 예시 20건이 들어갑니다. 예시 제목은 관련 위키백과 자료로 연결됩니다. `메모리`나 `반도체 메모리`를 입력하고 검색 조건을 바꿔보세요. 실제 검색 범위는 이 DB에 저장된 문서입니다.
+
+**[Debian 13 호스팅 및 데이터 관리 안내](docs/hosting.md)** 에서 포트 변경, 실제 문서 추가, 외부 공개, 업데이트와 백업을 확인하세요.
+
+Docker 없이 실행하려면 Python 3.12 가상환경에서 다음 명령을 사용합니다. 기본 웹 실행은 예시를 자동 추가하지 않으므로 여기서는 별도로 색인합니다.
+
+```sh
+python -m pip install -r requirements.txt
+python main.py index examples/starter.json
+python -m uvicorn web:app --host 127.0.0.1 --port 18001
+```
+
+## 검색 흐름
+
+1. `main.py crawl` 또는 `main.py index`가 문서를 저장하고 역색인을 갱신합니다.
+2. `static/app.js`가 FastAPI(`web.py`)에 검색을 요청합니다. 웹 서비스는 수집 요청을 받지 않습니다.
+3. `GET /search?q=메모리&mode=AND&rank=bm25&limit=8&offset=0`은 기존 검색 결과 필드에 처리 시간 `elapsed_ms`를 더해 반환합니다. 웹 화면 기본값은 BM25, API에서 rank 생략 시 기존 TF-IDF입니다. 잘못된 값은 400, FastAPI 매개변수 형식 오류는 422입니다.
+4. BM25는 k1=1.2, b=0.75로 단어 빈도 증가의 효과를 제한하고 평균 문서 길이를 반영합니다. 두 알고리즘 모두 동점은 ID순입니다.
+5. `/suggest?q=메모`는 마지막 토큰의 접두어를 완성합니다. `/topics`는 제목에 자주 쓰인 토큰을, `/health`는 DB 연결 상태와 문서 수를 제공합니다.
+
+아래 CLI와 로컬 JSON API는 Python 3.10 이상 표준 라이브러리만으로도 사용할 수 있습니다. Docker의 DB는 별도 볼륨에 있으므로 Docker로 배포했다면 [컨테이너 안에서 수집](docs/hosting.md)하세요.
+
+## 기존 CLI로 샘플 페이지 6개 수집하기
 
 저장소 루트에서 터미널 두 개를 엽니다. 첫 번째 터미널에서 스터디용 HTML을 제공합니다.
 
@@ -28,7 +57,7 @@ python main.py --db data/copy.sqlite3 index data/documents.json
 python main.py --db data/copy.sqlite3 search "역색인"
 ```
 
-## JSON API
+## 기존 로컬 JSON API (표준 라이브러리)
 
 두 번째 터미널에서 API를 시작합니다. API는 기본적으로 `127.0.0.1:8000`에서 실행됩니다. `--site`에는 수집할 출처를 등록하며 여러 번 지정할 수 있습니다. 검색만 할 때는 생략할 수 있습니다.
 
@@ -61,7 +90,10 @@ $result.results | Format-Table title, url, score
 
 ## 검증
 
+Python 3.12 가상환경에서 웹 테스트 의존성까지 설치합니다.
+
 ```sh
+python -m pip install -r requirements.txt httpx==0.28.1
 python -m unittest discover -s tests -v
 ```
 
